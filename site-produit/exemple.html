@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr" data-variant="intro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mira — Baume teinté</title>
+<!-- Exemple de référence pour la skill site-produit : produit fictif « Mira », 3 variantes.
+     Remplacer le nom, les variantes, les couleurs et les images par celles de l'utilisateur. -->
+<style>
+  /* Une palette par variante : --bg (fond) et --ink (texte + bouton). */
+  :root                        { --bg: rgb(240, 238, 234); --ink: rgb(40, 36, 32); }
+  :root[data-variant="cacao"]  { --bg: rgb(243, 232, 222); --ink: rgb(74, 44, 30); }
+  :root[data-variant="peche"]  { --bg: rgb(255, 228, 208); --ink: rgb(150, 68, 30); }
+  :root[data-variant="fraise"] { --bg: rgb(252, 220, 226); --ink: rgb(140, 24, 52); }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { background: var(--bg); }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    transition: background-color 600ms ease, color 600ms ease;
+    overflow-x: hidden;
+  }
+  header { position: fixed; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: baseline;
+           padding: max(16px, env(safe-area-inset-top)) 20px 16px; z-index: 10; pointer-events: none; }
+  .logo { font-weight: 700; font-size: 22px; letter-spacing: -0.03em; }
+  .kicker { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; opacity: .85; }
+
+  /* Intro : l'étiquette à tirer */
+  .intro { height: 100svh; position: relative; display: grid; place-items: center; }
+  .tag-wrap { position: absolute; top: 0; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; }
+  .string { width: 1px; height: 22svh; background: color-mix(in srgb, var(--ink) 35%, transparent); }
+  .tag {
+    width: 120px; height: 168px; border-radius: 6px; background: var(--ink); color: var(--bg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    cursor: grab; touch-action: none; user-select: none; transform-origin: 50% 0;
+    box-shadow: 0 18px 40px -12px rgba(0,0,0,.35);
+  }
+  .tag:active { cursor: grabbing; }
+  .tag::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--bg); margin-bottom: 18px; }
+  .tag b { font-size: 26px; letter-spacing: -0.03em; }
+  .tag small { font-size: 8px; letter-spacing: .18em; text-transform: uppercase; opacity: .7; }
+  .hint { position: absolute; bottom: max(32px, env(safe-area-inset-bottom)); font-size: 11px; letter-spacing: .2em;
+          text-transform: uppercase; padding-bottom: 8px; border-bottom: 1px solid currentColor; }
+
+  /* Sections des variantes */
+  .variant { min-height: 100svh; position: relative; display: grid; place-items: center; padding: 96px 24px; overflow: hidden; }
+  .card { position: relative; z-index: 2; text-align: center; max-width: 22rem; }
+  .card h2 { font-size: clamp(44px, 14vw, 96px); line-height: .95; letter-spacing: -0.04em; margin: 0 0 12px; }
+  .card p { margin: 0 0 24px; opacity: .8; }
+  .product { width: 96px; height: 220px; margin: 0 auto 28px; border-radius: 48px 48px 14px 14px; background: var(--ink);
+             box-shadow: inset -14px 0 0 rgba(255,255,255,.12); }
+  .buy { appearance: none; border: 0; border-radius: 999px; padding: 16px 28px; min-height: 48px; font: inherit; font-weight: 600;
+         background: var(--ink); color: var(--bg); transition: transform 160ms ease, background-color 600ms ease, color 600ms ease; }
+  .buy:active { transform: scale(.97); }
+
+  /* Ingrédients : placeholders ronds, à remplacer par des PNG détourés (<img class="ing" src="…">) */
+  .ing { position: absolute; z-index: 1; border-radius: 50%; will-change: transform; pointer-events: none;
+         background: color-mix(in srgb, var(--ink) 55%, var(--bg)); }
+  .ing.small { filter: blur(2px); opacity: .7; }
+
+  @media (hover: hover) { .buy:hover { transform: translateY(-1px); } }
+  @media (prefers-reduced-motion: reduce) {
+    body, .buy { transition: none; }
+    .ing { will-change: auto; }
+  }
+</style>
+</head>
+<body>
+<header><span class="logo">mira</span><span class="kicker">Baume teinté · N°1</span></header>
+
+<section class="intro" id="intro" data-variant="intro">
+  <div class="tag-wrap">
+    <div class="string"></div>
+    <div class="tag" id="tag" role="button" tabindex="0" aria-label="Tirer l'étiquette pour découvrir les teintes">
+      <b>mira</b><small>Baume teinté</small>
+    </div>
+  </div>
+  <div class="hint">Tenez et tirez l'étiquette</div>
+</section>
+
+<section class="variant" id="cacao" data-variant="cacao">
+  <div class="card"><div class="product"></div><h2>Cacao</h2><p>Un brun chaud, fondant, pour tous les jours.</p>
+    <button class="buy">Ajouter au panier</button></div>
+</section>
+<section class="variant" id="peche" data-variant="peche">
+  <div class="card"><div class="product"></div><h2>Pêche</h2><p>Un orangé lumineux, frais comme un fruit d'été.</p>
+    <button class="buy">Ajouter au panier</button></div>
+</section>
+<section class="variant" id="fraise" data-variant="fraise">
+  <div class="card"><div class="product"></div><h2>Fraise</h2><p>Un rose franc, éclatant, qui ne s'oublie pas.</p>
+    <button class="buy">Ajouter au panier</button></div>
+</section>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root = document.documentElement;
+
+// 1. La page prend la couleur de la section qui croise le milieu de l'écran.
+const io = new IntersectionObserver((entries) => {
+  for (const e of entries) if (e.isIntersecting) root.dataset.variant = e.target.dataset.variant;
+}, { rootMargin: '-50% 0px -50% 0px' });
+document.querySelectorAll('[data-variant]').forEach((s) => s !== root && io.observe(s));
+
+// 2. Ingrédients : 7 par section, les petits plus lents et flous, les gros plus rapides et nets.
+document.querySelectorAll('.variant').forEach((sec, k) => {
+  for (let i = 0; i < 7; i++) {
+    const size = 18 + ((i * 37 + k * 11) % 70);            // 18 à 88 px, pseudo-aléatoire stable
+    const el = document.createElement('div');              // remplacer par <img src="ingredient.png">
+    el.className = 'ing' + (size < 45 ? ' small' : '');
+    el.style.cssText = `width:${size}px;height:${size}px;left:${(i * 29 + k * 17) % 92}%;top:${(i * 41 + k * 7) % 90}%`;
+    el.dataset.speed = (0.2 + (size - 18) / 70 * 0.4).toFixed(2);   // 0.2 à 0.6 fois le défilement
+    sec.append(el);
+  }
+});
+const ings = [...document.querySelectorAll('.ing')];
+let ticking = false;
+function parallax() {
+  ticking = false;
+  const vh = innerHeight;
+  for (const el of ings) {
+    const r = el.parentElement.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > vh) continue;              // hors écran : rien à faire
+    el.style.transform = `translate3d(0, ${(-(r.top + r.height / 2 - vh / 2) * el.dataset.speed).toFixed(1)}px, 0)`;
+  }
+}
+if (!reduce) addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(parallax); } }, { passive: true });
+
+// 3. L'étiquette : suit le doigt, revient en ressort, et passe à la suite si on tire assez.
+const tag = document.getElementById('tag');
+const string = document.querySelector('.string');
+let y = 0, v = 0, dragging = false, startY = 0, raf = 0;
+const THRESHOLD = 140;
+const render = () => {                                    // la ficelle s'étire avec l'étiquette
+  string.style.height = `calc(22svh + ${Math.max(y, 0).toFixed(1)}px)`;
+  tag.style.transform = `translateY(${Math.min(y, 0).toFixed(1)}px) rotate(${(y / 30).toFixed(2)}deg)`;
+};
+function spring() {                                         // ressort amorti, interruptible à tout moment
+  const k = 0.12, d = 0.78;
+  v = (v + -y * k) * d; y += v; render();
+  raf = Math.abs(y) > 0.3 || Math.abs(v) > 0.3 ? requestAnimationFrame(spring) : (y = 0, render(), 0);
+}
+const goNext = () => document.getElementById('cacao').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+tag.addEventListener('pointerdown', (e) => {
+  dragging = true; cancelAnimationFrame(raf); startY = e.clientY - y; tag.setPointerCapture(e.pointerId);
+});
+tag.addEventListener('pointermove', (e) => {
+  if (!dragging) return;
+  const raw = e.clientY - startY;
+  y = raw > 0 ? raw : raw * 0.25;                          // résistance si on pousse vers le haut
+  render();
+});
+const release = () => {
+  if (!dragging) return;
+  dragging = false;
+  if (y > THRESHOLD) goNext();
+  reduce ? (y = 0, render()) : (v = 0, spring());
+};
+tag.addEventListener('pointerup', release);
+tag.addEventListener('pointercancel', release);
+tag.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goNext(); } });
+</script>
+</body>
+</html>
